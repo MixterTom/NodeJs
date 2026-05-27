@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --bg-primary: #00592B; 
+  --text-canvas: #FFFFFF; 
+  --text-primary: #111827; 
+  --text-secondary: #0023D1; 
+  --border-color: #111827; 
+  
+  --card-bg-front: #FFFFFF; 
+  --card-bg-back: #FFFFFF;
+  --card-border: #111827; 
+  
+  --accent-color: #0023D1; 
+  --shadow-color: #111827; 
+  
+  --font-primary: 'Oswald', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-canvas);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-canvas);
+  border: 3px solid var(--bg-primary);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  text-transform: uppercase;
+}
