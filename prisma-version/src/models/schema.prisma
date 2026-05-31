@@ -1,0 +1,78 @@
+// ==========================================
+// CẤU TRÚC DATABASE RẠP CHIẾU PHIM BẰNG PRISMA ORM
+// Tích hợp: Bảng User và Các bảng Quản lý rạp chiếu theo ERD
+// ==========================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// ---------------------------------------------------------
+// 1. BẢNG NGƯỜI DÙNG (Giữ nguyên như đã làm)
+// ---------------------------------------------------------
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("User")
+  status    String   @default("Active")
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ---------------------------------------------------------
+// 2. BẢNG PHÒNG CHIẾU (CINEMA_ROOM)
+// ---------------------------------------------------------
+model CinemaRoom {
+  cinemaRoomId   Int      @id @default(autoincrement()) @map("CINEMA_ROOM_ID")
+  cinemaRoomName String   @unique @map("CINEMA_ROOM_NAME") // 'U' trong biểu đồ chỉ ra Unique
+  seatQuantity   Int      @map("SEAT_QUANTITY")
+
+  // Quan hệ 1-Nhiều (1 phòng có nhiều ghế)
+  seats          Seat[]
+  
+  // Quan hệ 1-Nhiều (1 phòng có nhiều chi tiết thay đổi theo ngày)
+  roomDetails    CinemaRoomDetail[]
+
+  @@map("CINEMA_ROOM") // Map tên bảng chính xác trong DB
+}
+
+// ---------------------------------------------------------
+// 3. BẢNG GHẾ NGỒI (SEAT)
+// ---------------------------------------------------------
+model Seat {
+  seatId       Int    @id @default(autoincrement()) @map("SEAT_ID")
+  cinemaRoomId Int    @map("CINEMA_ROOM_ID") // Khóa ngoại (Foreign Key)
+  seatColumn   String @map("SEAT_COLUMN")
+  seatRow      Int    @map("SEAT_ROW")
+  seatStatus   String @map("SEAT_STATUS")
+  seatType     String @map("SEAT_TYPE")
+
+  // Định nghĩa quan hệ với bảng CinemaRoom
+  cinemaRoom   CinemaRoom @relation(fields: [cinemaRoomId], references: [cinemaRoomId], onDelete: Cascade)
+
+  @@map("SEAT")
+}
+
+// ---------------------------------------------------------
+// 4. BẢNG CHI TIẾT PHÒNG CHIẾU (CINEMA_ROOM_DETAIL)
+// ---------------------------------------------------------
+model CinemaRoomDetail {
+  cinemaRoomDetailId Int      @id @default(autoincrement()) @map("CINEMA_ROOM_DETAIL_ID")
+  cinemaRoomId       Int      @map("CINEMA_ROOM_ID") // Khóa ngoại
+  roomRate           Int      @map("ROOM_RATE")
+  activeDate         DateTime @db.Date @map("ACTIVE_DATE") // Ngày áp dụng rate
+  roomDescription    String   @map("ROOM_DESCRIPTION")
+
+  // Định nghĩa quan hệ với bảng CinemaRoom
+  cinemaRoom         CinemaRoom @relation(fields: [cinemaRoomId], references: [cinemaRoomId], onDelete: Cascade)
+
+  @@map("CINEMA_ROOM_DETAIL")
+}
