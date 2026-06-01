@@ -13,7 +13,7 @@ export const PostList = ({ posts, isLoading, isFetching, isPending }: PostListPr
   return (
     <div>
       {/* Indicator từ Redux Toolkit (RTK) */}
-      {isFetching && <p style={{ color: 'orange' }}>🔄 Background fetching... (Đang làm mới dữ liệu dưới ngầm)</p>}
+      {isFetching && <p className="neo-badge" style={{ marginBottom: 'var(--space-16)' }}>🔄 Background fetching... (Đang làm mới dữ liệu dưới ngầm)</p>}
       
       {/* Indicator từ React 18 Concurrent (isPending) */}
       <ul style={{ 
@@ -24,12 +24,12 @@ export const PostList = ({ posts, isLoading, isFetching, isPending }: PostListPr
         transition: 'opacity 0.2s'
       }}>
         {posts.map(post => (
-          <li key={post.id} style={{ padding: '1rem', borderBottom: '1px solid #eee', backgroundColor: '#fff' }}>
-            <h3 style={{ margin: '0 0 0.5rem', color: '#333' }}>{post.title}</h3>
-            <p style={{ margin: 0, color: '#666' }}>{post.body}</p>
+          <li key={post.id} className="neo-box" style={{ marginBottom: 'var(--space-16)', backgroundColor: 'var(--color-white)' }}>
+            <h3 style={{ margin: '0 0 var(--space-8)', color: 'var(--color-text)' }}>{post.title}</h3>
+            <p style={{ margin: 0, color: 'var(--color-text)' }}>{post.body}</p>
           </li>
         ))}
-        {posts.length === 0 && <p>❌ Không tìm thấy kết quả.</p>}
+        {posts.length === 0 && <p className="neo-badge">❌ Không tìm thấy kết quả.</p>}
       </ul>
     </div>
   );

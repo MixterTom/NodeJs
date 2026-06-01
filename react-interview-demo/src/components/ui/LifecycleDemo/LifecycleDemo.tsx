@@ -36,19 +36,19 @@ export const LifecycleDemo = () => {
   }, [count]);
 
   return (
-    <div style={{ padding: '1rem', border: '2px dashed #9c27b0', borderRadius: '8px', marginTop: '1rem', backgroundColor: '#f3e5f5' }}>
-      <h3 style={{ color: '#6a1b9a', marginTop: 0 }}>⚛️ Khu vực Test Lifecycle (Vòng đời)</h3>
+    <div className="neo-box" style={{ marginTop: 'var(--space-16)', backgroundColor: 'var(--color-surface)' }}>
+      <h3 style={{ color: 'var(--color-text)', marginTop: 0 }}>⚛️ Khu vực Test Lifecycle (Vòng đời)</h3>
       
-      <p>Bấm nút bên dưới để trigger quá trình <b>UPDATING</b>:</p>
+      <p style={{ marginBottom: 'var(--space-16)' }}>Bấm nút bên dưới để trigger quá trình <b>UPDATING</b>:</p>
       <button 
         onClick={() => setCount(count + 1)}
-        style={{ padding: '0.5rem 1rem', backgroundColor: '#9c27b0', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+        className="neo-button"
       >
         Tăng Count: {count}
       </button>
 
-      <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: '#000', color: '#0f0', fontFamily: 'monospace', borderRadius: '4px' }}>
-        <p style={{ margin: 0, borderBottom: '1px solid #333', paddingBottom: '0.5rem', marginBottom: '0.5rem' }}>// Console Log Mô Phỏng</p>
+      <div className="neo-box mono" style={{ marginTop: 'var(--space-16)', backgroundColor: 'var(--color-text)', color: 'var(--color-success)', marginBottom: 0 }}>
+        <p style={{ margin: 0, borderBottom: '2px solid var(--color-success)', paddingBottom: 'var(--space-8)', marginBottom: 'var(--space-8)', fontWeight: 'bold' }}>// Console Log Mô Phỏng</p>
         {logs.map((log, index) => (
           <div key={index}>{log}</div>
         ))}
